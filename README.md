@@ -1,0 +1,1 @@
+# Indeksering i PostgreSQL: hvorfor er den populære kategori langsom?
