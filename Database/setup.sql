@@ -26,7 +26,7 @@ select setseed(0.42);
 insert into marketplace.products (category_id, name, description, price, created_at)
 select 
     case 
-        when i 10000 = 0 then 101
+        when i % 10000 = 0 then 101
         when r < 0.45 then 1
         when r < 0.60 then 2
         when r < 0.70 then 3
@@ -48,5 +48,5 @@ select
     timestamptz '2026-12-01 00:00:00+00' - random() * interval '365 days'
 from generate_series(1, 1000000) as i;
 
-vacum analyze marketplace.products;
-vacum analyze marketplace.products_uniform;
+VACUUM ANALYZE marketplace.products;
+VACUUM ANALYZE marketplace.products_uniform;

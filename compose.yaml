@@ -1,4 +1,6 @@
+
 name: shop-index
+
 services:
   postgres:
     image: postgres:17-bookworm
@@ -12,7 +14,8 @@ services:
       timeout: 5s
       retries: 30
     volumes:
-      - labdata:/var/lib/postgresql/data
-      - .:/lab:ro
+      - marketplacedata:/var/lib/postgresql/data
+      - .:/marketplace:ro
+
 volumes:
-  labdata:
+  marketplacedata:
