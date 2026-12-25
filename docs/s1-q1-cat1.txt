@@ -1,0 +1,87 @@
+Query: q1_category | Category: 1 | Table: products | Indexes: ix_products_cat
+Warm-up (not recorded)
+
+Measured run 1
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=5005.98..27849.47 rows=448200 width=28) (actual time=5.330..73.406 rows=450166 loops=1)
+   Recheck Cond: (category_id = 1)
+   Heap Blocks: exact=17241
+   Buffers: shared hit=4263 read=13359 written=2
+   ->  Bitmap Index Scan on ix_products_cat  (cost=0.00..4893.93 rows=448200 width=0) (actual time=4.169..4.169 rows=450166 loops=1)
+         Index Cond: (category_id = 1)
+         Buffers: shared hit=381
+ Planning:
+   Buffers: shared hit=90
+ Planning Time: 0.106 ms
+ Execution Time: 82.191 ms
+(11 rows)
+
+
+Measured run 2
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=5005.98..27849.47 rows=448200 width=28) (actual time=6.293..65.288 rows=450166 loops=1)
+   Recheck Cond: (category_id = 1)
+   Heap Blocks: exact=17241
+   Buffers: shared hit=6676 read=10946
+   ->  Bitmap Index Scan on ix_products_cat  (cost=0.00..4893.93 rows=448200 width=0) (actual time=5.141..5.141 rows=450166 loops=1)
+         Index Cond: (category_id = 1)
+         Buffers: shared hit=1 read=380
+ Planning:
+   Buffers: shared hit=87 read=3
+ Planning Time: 0.142 ms
+ Execution Time: 73.791 ms
+(11 rows)
+
+
+Measured run 3
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=5005.98..27849.47 rows=448200 width=28) (actual time=6.216..71.952 rows=450166 loops=1)
+   Recheck Cond: (category_id = 1)
+   Heap Blocks: exact=17241
+   Buffers: shared hit=4821 read=12801 written=1
+   ->  Bitmap Index Scan on ix_products_cat  (cost=0.00..4893.93 rows=448200 width=0) (actual time=4.966..4.966 rows=450166 loops=1)
+         Index Cond: (category_id = 1)
+         Buffers: shared hit=1 read=380
+ Planning:
+   Buffers: shared hit=80 read=10
+ Planning Time: 0.171 ms
+ Execution Time: 80.872 ms
+(11 rows)
+
+
+Measured run 4
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=5005.98..27849.47 rows=448200 width=28) (actual time=5.676..64.536 rows=450166 loops=1)
+   Recheck Cond: (category_id = 1)
+   Heap Blocks: exact=17241
+   Buffers: shared hit=7224 read=10398
+   ->  Bitmap Index Scan on ix_products_cat  (cost=0.00..4893.93 rows=448200 width=0) (actual time=4.440..4.440 rows=450166 loops=1)
+         Index Cond: (category_id = 1)
+         Buffers: shared hit=381
+ Planning:
+   Buffers: shared hit=89 read=1
+ Planning Time: 0.108 ms
+ Execution Time: 72.687 ms
+(11 rows)
+
+
+Measured run 5
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=5005.98..27849.47 rows=448200 width=28) (actual time=6.263..72.747 rows=450166 loops=1)
+   Recheck Cond: (category_id = 1)
+   Heap Blocks: exact=17241
+   Buffers: shared hit=1857 read=15765
+   ->  Bitmap Index Scan on ix_products_cat  (cost=0.00..4893.93 rows=448200 width=0) (actual time=5.093..5.093 rows=450166 loops=1)
+         Index Cond: (category_id = 1)
+         Buffers: shared hit=1 read=380
+ Planning:
+   Buffers: shared hit=80 read=10
+ Planning Time: 0.160 ms
+ Execution Time: 80.931 ms
+(11 rows)
+

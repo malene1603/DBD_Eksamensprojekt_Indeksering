@@ -1,0 +1,12 @@
+Table: products | Indexes: ix_products_cat
+
+     query      | category | median_ms | min_ms | max_ms |       scan       | est_rows | actual_rows | buffers 
+----------------+----------+-----------+--------+--------+------------------+----------+-------------+---------
+ q1_category    |        1 |     64.22 |  50.09 |  70.59 | Bitmap Heap Scan |   448200 |      450166 |   17622
+ q1_category    |      101 |      0.02 |   0.02 |   0.03 | Bitmap Heap Scan |      233 |         100 |     103
+ q2_top20       |        1 |     74.58 |  66.58 |  98.53 | Bitmap Heap Scan |   448200 |      450166 |   17622
+ q2_top20       |      101 |      0.05 |   0.05 |   0.06 | Bitmap Heap Scan |      233 |         100 |     103
+ q3_price_range |        1 |     50.33 |  44.88 |  58.56 | Bitmap Heap Scan |    22884 |       22407 |   17622
+ q3_price_range |      101 |      0.02 |   0.02 |   0.02 | Bitmap Heap Scan |       12 |           6 |     103
+(6 rows)
+

@@ -60,6 +60,32 @@ case "$command" in
       printf 'Table: %s | Indexes: %s\n\n' "$t" "$(active_indexes "$t")"
       psql_marketplace -q -v tbl="marketplace.$t" -f queries/bench.sql
       ;;
+    strategy)
+        s="${2:?Brug: strategy S0|S1|S2|S3}"
+        for t in "${TABLES[@]}"; do
+            psql_marketplace -q -c "drop index if exists marketplace.ix_${t}_cat, marketplace.ix_${t}_cat_price, marketplace.ix_${t}_price_cat"
+            case "$s" in
+                S0) ;;
+                S1) psql_marketplace -q -v tbl="marketplace.$t" -v ix="ix_${t}_cat"       -f indexes/s1_category.sql ;;
+                S2) psql_marketplace -q -v tbl="marketplace.$t" -v ix="ix_${t}_cat_price" -f indexes/s2_category_price.sql ;;
+                S3) psql_marketplace -q -v tbl="marketplace.$t" -v ix="ix_${t}_price_cat" -f indexes/s3_price_category.sql ;;
+                *)  echo 'Brug S0, S1, S2 eller S3.' >&2; exit 2 ;;
+            esac
+            psql_marketplace -q -c "vacuum analyze marketplace.$t"
+        done
+        printf 'Strategi %s er aktiv.\n\n' "$s"
+        bash "$0" sizes
+        ;;
+    sizes)
+        psql_marketplace -c "select relname as tabel, pg_size_pretty(pg_relation_size(oid)) as stoerrelse
+                     from pg_class
+                     where relnamespace = 'marketplace'::regnamespace and relname in ('products', 'products_uniform')
+                     order by 1;"
+        psql_marketplace -c "select tablename as tabel, indexname as indeks, pg_size_pretty(pg_relation_size(format('%I.%I', schemaname, indexname)::regclass)) as stoerrelse
+                     from pg_indexes
+                     where schemaname = 'marketplace' and tablename in ('products', 'products_uniform')
+                     order by 1, 2;"
+        ;;
     *)
         printf '%s\n' 'Kommandoer: se README.md'
         ;;
