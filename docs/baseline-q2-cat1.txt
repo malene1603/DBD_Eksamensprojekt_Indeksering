@@ -1,0 +1,102 @@
+Query: q2_top20 | Category: 1 | Table: products | Indexes: none
+Warm-up (not recorded)
+
+Measured run 1
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41749.05..41749.10 rows=20 width=28) (actual time=80.667..80.668 rows=20 loops=1)
+   Buffers: shared hit=6915 read=10329
+   ->  Sort  (cost=41749.05..42877.22 rows=451267 width=28) (actual time=80.666..80.666 rows=20 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=6915 read=10329
+         ->  Seq Scan on products  (cost=0.00..29741.00 rows=451267 width=28) (actual time=2.391..54.528 rows=450166 loops=1)
+               Filter: (category_id = 1)
+               Rows Removed by Filter: 549834
+               Buffers: shared hit=6912 read=10329
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.123 ms
+ Execution Time: 80.681 ms
+(14 rows)
+
+
+Measured run 2
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41749.05..41749.10 rows=20 width=28) (actual time=79.341..79.343 rows=20 loops=1)
+   Buffers: shared hit=6947 read=10297
+   ->  Sort  (cost=41749.05..42877.22 rows=451267 width=28) (actual time=79.340..79.340 rows=20 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=6947 read=10297
+         ->  Seq Scan on products  (cost=0.00..29741.00 rows=451267 width=28) (actual time=0.020..52.858 rows=450166 loops=1)
+               Filter: (category_id = 1)
+               Rows Removed by Filter: 549834
+               Buffers: shared hit=6944 read=10297
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.129 ms
+ Execution Time: 79.356 ms
+(14 rows)
+
+
+Measured run 3
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41749.05..41749.10 rows=20 width=28) (actual time=79.123..79.125 rows=20 loops=1)
+   Buffers: shared hit=6979 read=10265
+   ->  Sort  (cost=41749.05..42877.22 rows=451267 width=28) (actual time=79.122..79.123 rows=20 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=6979 read=10265
+         ->  Seq Scan on products  (cost=0.00..29741.00 rows=451267 width=28) (actual time=0.016..52.690 rows=450166 loops=1)
+               Filter: (category_id = 1)
+               Rows Removed by Filter: 549834
+               Buffers: shared hit=6976 read=10265
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.117 ms
+ Execution Time: 79.136 ms
+(14 rows)
+
+
+Measured run 4
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41749.05..41749.10 rows=20 width=28) (actual time=95.162..95.164 rows=20 loops=1)
+   Buffers: shared hit=7011 read=10233
+   ->  Sort  (cost=41749.05..42877.22 rows=451267 width=28) (actual time=95.161..95.162 rows=20 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=7011 read=10233
+         ->  Seq Scan on products  (cost=0.00..29741.00 rows=451267 width=28) (actual time=4.063..64.120 rows=450166 loops=1)
+               Filter: (category_id = 1)
+               Rows Removed by Filter: 549834
+               Buffers: shared hit=7008 read=10233
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.122 ms
+ Execution Time: 95.178 ms
+(14 rows)
+
+
+Measured run 5
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41749.05..41749.10 rows=20 width=28) (actual time=81.671..81.673 rows=20 loops=1)
+   Buffers: shared hit=7043 read=10201
+   ->  Sort  (cost=41749.05..42877.22 rows=451267 width=28) (actual time=81.670..81.670 rows=20 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=7043 read=10201
+         ->  Seq Scan on products  (cost=0.00..29741.00 rows=451267 width=28) (actual time=0.360..55.334 rows=450166 loops=1)
+               Filter: (category_id = 1)
+               Rows Removed by Filter: 549834
+               Buffers: shared hit=7040 read=10201
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.171 ms
+ Execution Time: 81.690 ms
+(14 rows)
+

@@ -9,6 +9,12 @@ TABLES=(products products_uniform)
 
 psql_marketplace() { psql -X -v ON_ERROR_STOP=1 -P pager=off "$@"; }
 
+active_indexes() {
+    psql_marketplace -A -t -c "select coalesce(string_agg(indexname, ', ' order by indexname), 'none')
+                       from pg_indexes
+                       where schemaname = 'marketplace' and tablename = '$1' and indexname like 'ix_%'"
+}
+
 command="${1:-help}"
 case "$command" in
     reset)
@@ -34,6 +40,25 @@ case "$command" in
         ;;
     distribution)
       psql_marketplace -f queries/distribution.sql
+      ;;
+    measure)
+      q="${2:?Brug: measure q1_category|q2_top20|q3_price_range <kategori> [tabel]}"
+      c="${3:?Angiv kategori, fx 1 eller 101}"
+      t="${4:-products}"
+      printf 'Query: %s | Category: %s | Table: %s | Indexes: %s\n' "$q" "$c" "$t" "$(active_indexes "$t")"
+      printf 'Warm-up (not recorded)\n'
+      { echo 'explain (analyze, buffers)'; cat "queries/$q.sql"; } |
+          psql_marketplace -v category_id="$c" -v tbl="marketplace.$t" > /dev/null
+      for run in 1 2 3 4 5; do
+          printf '\nMeasured run %s\n' "$run"
+          { echo 'explain (analyze, buffers)'; cat "queries/$q.sql"; } |
+              psql_marketplace -v category_id="$c" -v tbl="marketplace.$t"
+      done
+      ;;
+    bench)
+      t="${2:-products}"
+      printf 'Table: %s | Indexes: %s\n\n' "$t" "$(active_indexes "$t")"
+      psql_marketplace -q -v tbl="marketplace.$t" -f queries/bench.sql
       ;;
     *)
         printf '%s\n' 'Kommandoer: se README.md'

@@ -1,0 +1,12 @@
+Table: products | Indexes: none
+
+     query      | category | median_ms | min_ms | max_ms |   scan   | est_rows | actual_rows | buffers 
+----------------+----------+-----------+--------+--------+----------+----------+-------------+---------
+ q1_category    |        1 |     61.93 |  59.43 |  64.06 | Seq Scan |   451267 |      450166 |   17241
+ q1_category    |      101 |     29.70 |  27.98 |  39.72 | Seq Scan |      233 |         100 |   17241
+ q2_top20       |        1 |     72.20 |  69.03 |  78.22 | Seq Scan |   451267 |      450166 |   17241
+ q2_top20       |      101 |     33.02 |  28.67 |  34.33 | Seq Scan |      233 |         100 |   17241
+ q3_price_range |        1 |     53.85 |  51.48 |  59.14 | Seq Scan |    22329 |       22407 |   17241
+ q3_price_range |      101 |     52.15 |  51.90 |  56.36 | Seq Scan |       12 |           6 |   17241
+(6 rows)
+
