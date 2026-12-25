@@ -1,0 +1,16 @@
+Strategi S3 er aktiv.
+
+      tabel       | stoerrelse 
+------------------+------------
+ products         | 135 MB
+ products_uniform | 135 MB
+(2 rows)
+
+      tabel       |            indeks             | stoerrelse 
+------------------+-------------------------------+------------
+ products         | ix_products_price_cat         | 30 MB
+ products         | products_pkey                 | 21 MB
+ products_uniform | ix_products_uniform_price_cat | 30 MB
+ products_uniform | products_uniform_pkey         | 21 MB
+(4 rows)
+

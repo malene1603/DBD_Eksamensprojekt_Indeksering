@@ -1,0 +1,77 @@
+Query: q2_top20 | Category: 101 | Table: products | Indexes: ix_products_price_cat
+Warm-up (not recorded)
+
+Measured run 1
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..2826.01 rows=20 width=28) (actual time=0.024..2.119 rows=20 loops=1)
+   Buffers: shared hit=792
+   ->  Index Scan using ix_products_price_cat on products  (cost=0.42..23594.05 rows=167 width=28) (actual time=0.023..2.117 rows=20 loops=1)
+         Index Cond: (category_id = 101)
+         Buffers: shared hit=792
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 0.148 ms
+ Execution Time: 2.128 ms
+(9 rows)
+
+
+Measured run 2
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..2826.01 rows=20 width=28) (actual time=0.021..2.194 rows=20 loops=1)
+   Buffers: shared hit=792
+   ->  Index Scan using ix_products_price_cat on products  (cost=0.42..23594.05 rows=167 width=28) (actual time=0.021..2.192 rows=20 loops=1)
+         Index Cond: (category_id = 101)
+         Buffers: shared hit=792
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 0.131 ms
+ Execution Time: 2.202 ms
+(9 rows)
+
+
+Measured run 3
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..2826.01 rows=20 width=28) (actual time=0.023..2.143 rows=20 loops=1)
+   Buffers: shared hit=792
+   ->  Index Scan using ix_products_price_cat on products  (cost=0.42..23594.05 rows=167 width=28) (actual time=0.023..2.141 rows=20 loops=1)
+         Index Cond: (category_id = 101)
+         Buffers: shared hit=792
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 0.142 ms
+ Execution Time: 2.152 ms
+(9 rows)
+
+
+Measured run 4
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..2826.01 rows=20 width=28) (actual time=0.038..2.122 rows=20 loops=1)
+   Buffers: shared hit=792
+   ->  Index Scan using ix_products_price_cat on products  (cost=0.42..23594.05 rows=167 width=28) (actual time=0.038..2.120 rows=20 loops=1)
+         Index Cond: (category_id = 101)
+         Buffers: shared hit=792
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 0.131 ms
+ Execution Time: 2.130 ms
+(9 rows)
+
+
+Measured run 5
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..2826.01 rows=20 width=28) (actual time=0.041..2.172 rows=20 loops=1)
+   Buffers: shared hit=792
+   ->  Index Scan using ix_products_price_cat on products  (cost=0.42..23594.05 rows=167 width=28) (actual time=0.041..2.170 rows=20 loops=1)
+         Index Cond: (category_id = 101)
+         Buffers: shared hit=792
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 0.135 ms
+ Execution Time: 2.180 ms
+(9 rows)
+
