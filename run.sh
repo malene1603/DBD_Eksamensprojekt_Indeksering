@@ -32,7 +32,9 @@ case "$command" in
             exit 1
         fi
         ;;
-    # COMMANDS-HERE
+    distribution)
+      psql_marketplace -f queries/distribution.sql
+      ;;
     *)
         printf '%s\n' 'Kommandoer: se README.md'
         ;;
