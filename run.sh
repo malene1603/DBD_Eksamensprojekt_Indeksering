@@ -86,6 +86,10 @@ case "$command" in
                      where schemaname = 'marketplace' and tablename in ('products', 'products_uniform')
                      order by 1, 2;"
         ;;
+    inserts)
+        printf 'Table: products | Indexes: %s\n\n' "$(active_indexes products)"
+        psql_marketplace -q -f queries/inserts.sql
+        ;;
     *)
         printf '%s\n' 'Kommandoer: se README.md'
         ;;

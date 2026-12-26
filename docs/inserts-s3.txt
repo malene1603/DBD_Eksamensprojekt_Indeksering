@@ -1,0 +1,7 @@
+Table: products | Indexes: ix_products_price_cat
+
+ median_ms | min_ms | max_ms 
+-----------+--------+--------
+      1029 |    657 |   1319
+(1 row)
+
