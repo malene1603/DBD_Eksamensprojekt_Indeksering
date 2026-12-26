@@ -1,0 +1,7 @@
+Table: products | Indexes: none
+
+ median_ms | min_ms | max_ms 
+-----------+--------+--------
+       491 |    456 |    504
+(1 row)
+
