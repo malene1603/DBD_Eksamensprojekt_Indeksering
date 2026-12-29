@@ -4,6 +4,8 @@
 
 Hvordan påvirker forskellige indeksstrategier og datafordelinger svartiden for forespørgsler i PostgreSQL, og hvad betyder indeksene for pladsforbrug og tiden det tager at indsætte nye produkter?
 
+Herunder vil jeg undersøge forskellene mellem populære og sjældne kategorier samt betydningen af kolonnerækkefølgen i sammensatte indeks. Derudover ser jeg på, hvordan indeksenes størrelse og påvirkning af indsættelser spiller ind på valget af indeksstrategi.
+
 ## Hypoteser
 
 Inden jeg gik i gang med målingerne, havde jeg følgende forventninger:
